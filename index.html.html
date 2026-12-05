@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الموقع الشخصي لمحمد أحمد محي - مصمم ومطور مواقع">
+  <title>محمد أحمد محي | مصمم مواقع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050b1b; --panel: #0b1731; --blue: #08cfff;
+      --cyan: #00f0ff; --purple: #7658ff; --muted: #b8c6df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", sans-serif; color: #fff; background: var(--bg);
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 78% 30%, #063b8b55, transparent 34%),
+                        radial-gradient(circle at 10% 65%, #33208044, transparent 30%);
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 10; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px; padding: 14px 6%;
+      background: #040a18eF; border-bottom: 1px solid #08cfff55;
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+    .brand-mark { color: var(--blue); font-size: 34px; letter-spacing: -4px; }
+    .brand small { display: block; color: var(--cyan); font-size: 12px; }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; color: #e4efff; }
+    nav a:hover { color: var(--cyan); }
+    .hero {
+      min-height: 690px; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 30px; padding: 55px 7% 65px;
+    }
+    .intro { position: relative; z-index: 1; }
+    .pill {
+      display: inline-block; color: var(--cyan); border: 1px solid var(--blue);
+      border-radius: 30px; padding: 7px 18px; margin-bottom: 22px;
+      box-shadow: 0 0 18px #08cfff44;
+    }
+    h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.45; font-weight: 900; }
+    h1 span, .accent { color: var(--cyan); text-shadow: 0 0 22px #08cfff55; }
+    .intro p { color: var(--muted); font-size: 18px; line-height: 2; margin: 18px 0 28px; max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 35px; font-weight: 800;
+      border: 1px solid var(--blue); transition: .25s;
+    }
+    .btn.primary { background: linear-gradient(110deg, #00bfff, #1765ff); box-shadow: 0 0 22px #08cfff66; }
+    .btn.secondary { background: #07152d; }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 0 28px #08cfff88; }
+    .portrait-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
+    .portrait-wrap::before {
+      content: ""; position: absolute; width: 75%; aspect-ratio: 1;
+      border-radius: 50%; background: #007bff55; filter: blur(75px);
+    }
+    .portrait {
+      position: relative; width: min(100%, 720px); border-radius: 24px;
+      filter: drop-shadow(0 0 28px #007dff55);
+    }
+    section { padding: 75px 7%; }
+    .section-title { text-align: center; font-size: clamp(28px, 4vw, 40px); margin-bottom: 34px; }
+    .about { background: #081329; border-top: 1px solid #08cfff33; border-bottom: 1px solid #08cfff33; }
+    .about p { max-width: 850px; margin: auto; text-align: center; color: var(--muted); line-height: 2.2; font-size: 17px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      padding: 25px 20px; background: linear-gradient(145deg, #10264a, #081329);
+      border: 1px solid #087dce88; border-radius: 18px; text-align: center;
+      transition: .25s; box-shadow: inset 0 0 20px #087dce12;
+    }
+    .card:hover { transform: translateY(-8px); border-color: var(--cyan); box-shadow: 0 0 25px #08cfff33; }
+    .icon { font-size: 36px; margin-bottom: 10px; }
+    .card h3 { color: var(--cyan); margin-bottom: 8px; }
+    .card p { color: var(--muted); line-height: 1.9; font-size: 14px; }
+    .contact { text-align: center; background: #081329; border-top: 1px solid #08cfff33; }
+    .contact p { color: var(--muted); margin-bottom: 24px; }
+    .phone { direction: ltr; display: inline-block; color: var(--cyan); font-size: 24px; font-weight: 900; margin: 12px; }
+    footer { text-align: center; padding: 22px; color: #a9b8d1; border-top: 1px solid #ffffff18; }
+    @media (max-width: 850px) {
+      header { flex-direction: column; }
+      nav { justify-content: center; gap: 12px 18px; font-size: 14px; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 38px; }
+      .intro p { margin-inline: auto; }
+      .actions { justify-content: center; }
+      .portrait-wrap { grid-row: 1; }
+      .portrait { max-width: 570px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 55px 6%; }
+      .phone { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home">
+      <span class="brand-mark">MM</span>
+      <span>محمد أحمد محي<small>مصمم مواقع</small></span>
+    </a>
+    <nav aria-label="القائمة الرئيسية">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من أنا</a>
+      <a href="#services">خدماتي</a>
+      <a href="#contact">تواصل معي</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="intro">
+        <div class="pill">⌘ مصمم مواقع ومطور ويب</div>
+        <h1>أهلاً بك في عالمي<br>أنا <span>محمد أحمد محي</span></h1>
+        <p>أصمم وأطور مواقع إلكترونية عصرية باستخدام تقنيات البرمجة والذكاء الاصطناعي، لتحويل أفكارك إلى واقع رقمي مميز.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://wa.me/201055414947" target="_blank" rel="noopener">✉ تواصل معي</a>
+          <a class="btn secondary" href="#services">اكتشف خدماتي ↓</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="ai-portrait.png" alt="رسم كرتوني لمحمد أحمد محي">
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title">من <span class="accent">أنا؟</span></h2>
+      <p>أنا محمد أحمد محي، مهتم بتصميم وتطوير المواقع الإلكترونية. أسعى إلى تقديم تجارب رقمية تجمع بين الإبداع والتكنولوجيا والذكاء الاصطناعي، مع الاهتمام بالتفاصيل وسهولة الاستخدام.</p>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">خدماتي <span class="accent">الرقمية</span></h2>
+      <div class="cards">
+        <article class="card"><div class="icon">💻</div><h3>تصميم المواقع</h3><p>تصميم مواقع احترافية ومتجاوبة مع جميع الشاشات.</p></article>
+        <article class="card"><div class="icon">🤖</div><h3>الذكاء الاصطناعي</h3><p>استخدام أدوات وتقنيات الذكاء الاصطناعي لدعم الأفكار والمشاريع.</p></article>
+        <article class="card"><div class="icon">⚡</div><h3>تطوير الويب</h3><p>إنشاء صفحات ويب عصرية وسريعة باستخدام HTML وCSS.</p></article>
+        <article class="card"><div class="icon">🎨</div><h3>واجهات المستخدم</h3><p>تصميم واجهات جذابة وسهلة الاستخدام.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title">لنعمل <span class="accent">معاً</span></h2>
+      <p>لديك فكرة أو مشروع؟ تواصل معي وخلينا نحول فكرتك لواقع.</p>
+      <a class="btn primary" href="https://wa.me/201055414947" target="_blank" rel="noopener">ابدأ المحادثة على واتساب</a>
+      <div><a class="phone" href="tel:01055414947">01055414947</a></div>
+    </section>
+  </main>
+
+  <footer>© 2026 محمد أحمد محي - جميع الحقوق محفوظة</footer>
+</body>
+</html>
